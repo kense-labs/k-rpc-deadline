@@ -23,5 +23,7 @@ fn main() {
         if i == 0 { assert(rc == 0 && out[..] == "ok" && rpc_deadline::deliver(d, 13, "again", out) == 5); }
         else { assert(out.len == 0 && rc == (if i == 1 { 3 } else { 4 })); }
     }
+    var dh = rpc_deadline::Deadline { .. }; var hh = str("");
+    assert(rpc_deadline::begin("2000000H", 0, dh) == 0 && rpc_deadline::forward_deadline(dh, 0, 9223372036854775807, 0, hh) == 0 && hh[..] == "2000000H");
     print("E2E OK");
 }

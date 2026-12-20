@@ -24,13 +24,13 @@ fn forward_deadline(d: Deadline&, now: i64, cap_ns: i64, reserve_ns: i64, header
     if cap_ns <= 0 || reserve_ns < 0 { return 1; }
     let remaining = d.until - now; if remaining <= reserve_ns { return 4; }
     let budget = if cap_ns < remaining - reserve_ns { cap_ns } else { remaining - reserve_ns };
-    for unit in "numSMH" {
+    for unit in "numSM" {
         let number = budget / scale(unit);
         if number > 0 && number <= 99999999 {
             let digits = str(number); header.clear(); header.append(digits); header.push(unit); d.last = now; return 0;
         }
     }
-    return 1;
+    let digits = str(budget / 3600000000000); header.clear(); header.append(digits); header.push(72); d.last = now; return 0;
 }
 fn cancel(d: Deadline&) -> bool {
     if d.canceled || d.delivered { return false; } d.canceled = true; return true;
